@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 import { createClient } from "./supabase"
+import { createAdminClient } from "./supabase-admin"
 import type { TypeTontine, Frequence } from "./types"
 
 // --- Authentification ---
@@ -119,7 +120,8 @@ export async function ajouterMembre(groupeId: string, formData: FormData) {
     ? Number(formData.get("ordre_rotation"))
     : null
 
-  const { data: authData, error: authError } = await supabase.auth.admin.createUser({
+  const admin = createAdminClient()
+  const { data: authData, error: authError } = await admin.auth.admin.createUser({
     email,
     password,
     email_confirm: true,
@@ -127,6 +129,8 @@ export async function ajouterMembre(groupeId: string, formData: FormData) {
   if (authError) throw new Error(authError.message)
 
   if (authData.user) {
+    // Ces insertions passent par le client normal (soumis à RLS) : seul un
+    // créateur ou co-admin du groupe pourra les effectuer, cf. supabase-schema-v3.sql.
     const { error: profileError } = await supabase.from("profils").insert({
       id: authData.user.id,
       nom,
@@ -367,14 +371,15 @@ export async function importerMembresCSV(groupeId: string, formData: FormData) {
     .split("\n")
     .map((l) => l.trim())
     .filter(Boolean)
-    .slice(1)
+
+  const admin = createAdminClient()
 
   for (let i = 0; i < lignes.length; i++) {
     const cols = lignes[i].split(",").map((c) => c.trim().replace(/^"|"$/g, ""))
     const [nom, telephone, email, password] = cols
     if (!nom || !telephone || !email || !password) continue
 
-    const { data: authData, error: authError } = await supabase.auth.admin.createUser({
+    const { data: authData, error: authError } = await admin.auth.admin.createUser({
       email,
       password,
       email_confirm: true,

@@ -43,9 +43,30 @@ export default async function MonEspacePage() {
   }
 
   const membre = membreRaw as unknown as Membre & {
-    groupes: { id: string; nom: string; type: string; montant_cotisation: number; frequence: string }
+    groupes: { id: string; nom: string; type: string; montant_cotisation: number; frequence: string } | null
   }
   const groupe = membre.groupes
+
+  if (!groupe) {
+    // Le groupe n'a pas pu être chargé (supprimé, ou accès refusé par RLS).
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <div className="bg-white rounded-lg shadow p-8 text-center">
+          <h1 className="text-2xl font-bold mb-4">Mon espace</h1>
+          <p className="text-gray-500">
+            Impossible de charger les informations de votre groupe. Contactez
+            votre tontinier.
+          </p>
+          <a
+            href="/login"
+            className="inline-block mt-4 text-blue-600 hover:underline"
+          >
+            Retour
+          </a>
+        </div>
+      </div>
+    )
+  }
 
   const { data: cotisationsRaw } = await supabase
     .from("cotisations")

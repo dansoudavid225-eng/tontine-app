@@ -65,7 +65,7 @@ export default async function DashboardPage() {
       </div>
 
       {groupes.length > 0 && (
-        <DashboardCharts groupes={groupes} />
+        <DashboardCharts groupes={groupes} chartData={chartData} />
       )}
 
       {groupes.length > 0 ? (
