@@ -50,5 +50,22 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(url)
   }
 
+  // Un "membre" simple n'a rien à faire dans l'espace admin (/dashboard) :
+  // on le renvoie vers son espace dédié. On ne bloque pas l'inverse (un
+  // tontinier peut aussi être membre d'un autre groupe).
+  if (user && isDashboard) {
+    const { data: profil } = await supabase
+      .from("profils")
+      .select("role")
+      .eq("id", user.id)
+      .single()
+
+    if (profil?.role === "membre") {
+      const url = request.nextUrl.clone()
+      url.pathname = "/mon-espace"
+      return NextResponse.redirect(url)
+    }
+  }
+
   return supabaseResponse
 }

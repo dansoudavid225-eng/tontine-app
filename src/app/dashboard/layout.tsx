@@ -20,15 +20,6 @@ export default function DashboardLayout({
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("/sw.js").catch(() => {})
     }
-    async function registerSW() {
-      if ("serviceWorker" in navigator) {
-        try {
-          const reg = await navigator.serviceWorker.register("/sw.js")
-          if (reg.active) console.log("SW enregistré")
-        } catch {}
-      }
-    }
-    registerSW()
   }, [])
 
   return (

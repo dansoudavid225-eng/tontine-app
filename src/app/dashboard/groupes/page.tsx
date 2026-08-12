@@ -8,13 +8,31 @@ export default async function GroupesPage() {
     data: { user },
   } = await supabase.auth.getUser()
 
-  const { data: groupesRaw } = await supabase
+  const { data: possedesRaw } = await supabase
     .from("groupes")
     .select("*")
     .eq("createur_id", user?.id)
     .order("created_at", { ascending: false })
 
-  const groupes = (groupesRaw ?? []) as Groupe[]
+  const { data: coAdminGroupeIdsRaw } = await supabase
+    .from("co_admins")
+    .select("groupe_id")
+    .eq("user_id", user?.id)
+
+  const coAdminIds = (coAdminGroupeIdsRaw ?? []).map((c) => c.groupe_id)
+
+  const { data: coAdminGroupesRaw } =
+    coAdminIds.length > 0
+      ? await supabase.from("groupes").select("*").in("id", coAdminIds)
+      : { data: [] as Groupe[] }
+
+  const possedes = (possedesRaw ?? []) as Groupe[]
+  const coAdmines = (coAdminGroupesRaw ?? []) as Groupe[]
+  const coAdmineIdsSet = new Set(coAdmines.map((g) => g.id))
+
+  const groupes = [...possedes, ...coAdmines].sort(
+    (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+  )
 
   return (
     <div>
@@ -44,15 +62,22 @@ export default async function GroupesPage() {
                     {Number(g.montant_cotisation).toLocaleString()} F CFA / {g.frequence}
                   </p>
                 </div>
-                <span
-                  className={`px-2 py-1 rounded text-xs font-medium ${
-                    g.closed_at
-                      ? "bg-red-100 text-red-700"
-                      : "bg-green-100 text-green-700"
-                  }`}
-                >
-                  {g.closed_at ? "Clôturé" : "Actif"}
-                </span>
+                <div className="flex items-center gap-2">
+                  {coAdmineIdsSet.has(g.id) && (
+                    <span className="px-2 py-1 rounded text-xs font-medium bg-purple-100 text-purple-700">
+                      Co-admin
+                    </span>
+                  )}
+                  <span
+                    className={`px-2 py-1 rounded text-xs font-medium ${
+                      g.closed_at
+                        ? "bg-red-100 text-red-700"
+                        : "bg-green-100 text-green-700"
+                    }`}
+                  >
+                    {g.closed_at ? "Clôturé" : "Actif"}
+                  </span>
+                </div>
               </div>
             </Link>
           ))}

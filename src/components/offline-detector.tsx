@@ -21,7 +21,7 @@ export default function OfflineDetector() {
 
   return (
     <div className="fixed top-0 left-0 right-0 z-50 bg-yellow-500 text-yellow-900 text-center text-sm py-1 font-medium">
-      Mode hors-ligne — les données seront synchronisées quand la connexion reviendra
+      Mode hors-ligne — les actions (ajout de cotisation, etc.) ne peuvent pas être enregistrées tant que la connexion n&apos;est pas revenue
     </div>
   )
 }

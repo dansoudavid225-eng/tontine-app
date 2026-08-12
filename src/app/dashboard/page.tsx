@@ -9,13 +9,25 @@ export default async function DashboardPage() {
     data: { user },
   } = await supabase.auth.getUser()
 
-  const { data: groupesRaw } = await supabase
+  const { data: possedesRaw } = await supabase
     .from("groupes")
     .select("*")
     .eq("createur_id", user?.id)
     .is("closed_at", null)
 
-  const groupes = (groupesRaw ?? []) as Groupe[]
+  const { data: coAdminGroupeIdsRaw } = await supabase
+    .from("co_admins")
+    .select("groupe_id")
+    .eq("user_id", user?.id)
+
+  const coAdminIds = (coAdminGroupeIdsRaw ?? []).map((c) => c.groupe_id)
+
+  const { data: coAdminGroupesRaw } =
+    coAdminIds.length > 0
+      ? await supabase.from("groupes").select("*").in("id", coAdminIds).is("closed_at", null)
+      : { data: [] as Groupe[] }
+
+  const groupes = [...(possedesRaw ?? []), ...(coAdminGroupesRaw ?? [])] as Groupe[]
 
   const groupeIds = groupes.map((g: Groupe) => g.id)
 
