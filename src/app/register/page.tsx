@@ -23,36 +23,36 @@ export default function RegisterPage() {
         onSubmit={handleSubmit}
         className="w-full max-w-sm space-y-4 rounded-lg bg-white p-8 shadow"
       >
-        <h1 className="text-2xl font-bold text-center">Inscription</h1>
+        <h1 className="text-2xl font-bold text-center text-gray-900">Inscription</h1>
         {error && (
           <p className="text-sm text-red-600 bg-red-50 p-2 rounded">{error}</p>
         )}
         <div>
-          <label className="block text-sm font-medium">Nom</label>
+          <label className="block text-sm font-medium text-gray-700">Nom</label>
           <input
             name="nom"
             type="text"
             required
-            className="mt-1 w-full rounded border p-2"
+            className="mt-1 w-full rounded border p-2 text-gray-900 bg-white"
           />
         </div>
         <div>
-          <label className="block text-sm font-medium">Email</label>
+          <label className="block text-sm font-medium text-gray-700">Email</label>
           <input
             name="email"
             type="email"
             required
-            className="mt-1 w-full rounded border p-2"
+            className="mt-1 w-full rounded border p-2 text-gray-900 bg-white"
           />
         </div>
         <div>
-          <label className="block text-sm font-medium">Mot de passe</label>
+          <label className="block text-sm font-medium text-gray-700">Mot de passe</label>
           <input
             name="password"
             type="password"
             required
             minLength={6}
-            className="mt-1 w-full rounded border p-2"
+            className="mt-1 w-full rounded border p-2 text-gray-900 bg-white"
           />
         </div>
         <button
