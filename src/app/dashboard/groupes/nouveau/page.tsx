@@ -22,7 +22,7 @@ export default function NouveauGroupePage() {
       <h1 className="text-2xl font-bold mb-6">Nouveau groupe</h1>
       <form
         onSubmit={handleSubmit}
-        className="bg-white rounded-lg shadow p-6 space-y-4"
+        className="bg-white dark:bg-gray-900 rounded-lg shadow p-6 space-y-4"
       >
         {error && (
           <p className="text-sm text-red-600 bg-red-50 p-2 rounded">{error}</p>
@@ -33,7 +33,7 @@ export default function NouveauGroupePage() {
             name="nom"
             type="text"
             required
-            className="mt-1 w-full rounded border p-2"
+            className="mt-1 w-full rounded border dark:bg-gray-800 dark:border-gray-700 p-2"
           />
         </div>
         <div>
@@ -41,7 +41,7 @@ export default function NouveauGroupePage() {
           <select
             name="type"
             required
-            className="mt-1 w-full rounded border p-2"
+            className="mt-1 w-full rounded border dark:bg-gray-800 dark:border-gray-700 p-2"
           >
             <option value="tournante">Tournante</option>
             <option value="epargne">Épargne</option>
@@ -56,7 +56,7 @@ export default function NouveauGroupePage() {
             type="number"
             min="1"
             required
-            className="mt-1 w-full rounded border p-2"
+            className="mt-1 w-full rounded border dark:bg-gray-800 dark:border-gray-700 p-2"
           />
         </div>
         <div>
@@ -64,7 +64,7 @@ export default function NouveauGroupePage() {
           <select
             name="frequence"
             required
-            className="mt-1 w-full rounded border p-2"
+            className="mt-1 w-full rounded border dark:bg-gray-800 dark:border-gray-700 p-2"
           >
             <option value="hebdomadaire">Hebdomadaire</option>
             <option value="mensuelle">Mensuelle</option>

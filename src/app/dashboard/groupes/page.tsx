@@ -52,7 +52,7 @@ export default async function GroupesPage() {
             <Link
               key={g.id}
               href={`/dashboard/groupes/${g.id}`}
-              className="block bg-white rounded-lg shadow p-4 hover:shadow-md transition"
+              className="block bg-white dark:bg-gray-900 rounded-lg shadow p-4 hover:shadow-md transition"
             >
               <div className="flex items-center justify-between">
                 <div>
@@ -83,7 +83,7 @@ export default async function GroupesPage() {
           ))}
         </div>
       ) : (
-        <div className="bg-white rounded-lg shadow p-8 text-center">
+        <div className="bg-white dark:bg-gray-900 rounded-lg shadow p-8 text-center">
           <p className="text-gray-500 mb-4">Aucun groupe pour le moment</p>
           <Link
             href="/dashboard/groupes/nouveau"

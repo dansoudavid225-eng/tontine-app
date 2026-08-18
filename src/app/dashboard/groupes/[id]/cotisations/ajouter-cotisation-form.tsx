@@ -29,7 +29,7 @@ export default function AjouterCotisationForm({
   }
 
   return (
-    <div className="bg-white rounded-lg shadow p-6">
+    <div className="bg-white dark:bg-gray-900 rounded-lg shadow p-6">
       <h3 className="font-semibold mb-4">Enregistrer une cotisation</h3>
       <form onSubmit={handleSubmit} className="space-y-3">
         {error && (
@@ -42,7 +42,7 @@ export default function AjouterCotisationForm({
         )}
         <div>
           <label className="block text-sm font-medium">Membre</label>
-          <select name="membre_id" required className="mt-1 w-full rounded border p-2">
+          <select name="membre_id" required className="mt-1 w-full rounded border dark:bg-gray-800 dark:border-gray-700 p-2">
             <option value="">Sélectionner...</option>
             {membres.map((m) => (
               <option key={m.id} value={m.id}>
@@ -58,7 +58,7 @@ export default function AjouterCotisationForm({
             type="number"
             min="1"
             required
-            className="mt-1 w-full rounded border p-2"
+            className="mt-1 w-full rounded border dark:bg-gray-800 dark:border-gray-700 p-2"
           />
         </div>
         <div>
@@ -68,7 +68,7 @@ export default function AjouterCotisationForm({
             type="date"
             required
             defaultValue={new Date().toISOString().split("T")[0]}
-            className="mt-1 w-full rounded border p-2"
+            className="mt-1 w-full rounded border dark:bg-gray-800 dark:border-gray-700 p-2"
           />
         </div>
         <button

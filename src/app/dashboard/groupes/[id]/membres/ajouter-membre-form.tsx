@@ -29,7 +29,7 @@ export default function AjouterMembreForm({
   }
 
   return (
-    <div className="bg-white rounded-lg shadow p-6">
+    <div className="bg-white dark:bg-gray-900 rounded-lg shadow p-6">
       <h2 className="text-lg font-semibold mb-4">Ajouter un membre</h2>
       <form onSubmit={handleSubmit} className="space-y-4 max-w-md">
         {error && (
@@ -46,7 +46,7 @@ export default function AjouterMembreForm({
             name="nom"
             type="text"
             required
-            className="mt-1 w-full rounded border p-2"
+            className="mt-1 w-full rounded border dark:bg-gray-800 dark:border-gray-700 p-2"
           />
         </div>
         <div>
@@ -55,7 +55,7 @@ export default function AjouterMembreForm({
             name="telephone"
             type="tel"
             required
-            className="mt-1 w-full rounded border p-2"
+            className="mt-1 w-full rounded border dark:bg-gray-800 dark:border-gray-700 p-2"
           />
         </div>
         <div>
@@ -64,7 +64,7 @@ export default function AjouterMembreForm({
             name="email"
             type="email"
             required
-            className="mt-1 w-full rounded border p-2"
+            className="mt-1 w-full rounded border dark:bg-gray-800 dark:border-gray-700 p-2"
           />
         </div>
         <div>
@@ -76,7 +76,7 @@ export default function AjouterMembreForm({
             type="password"
             required
             minLength={6}
-            className="mt-1 w-full rounded border p-2"
+            className="mt-1 w-full rounded border dark:bg-gray-800 dark:border-gray-700 p-2"
           />
         </div>
         {type === "tournante" && (
@@ -88,7 +88,7 @@ export default function AjouterMembreForm({
               name="ordre_rotation"
               type="number"
               min="1"
-              className="mt-1 w-full rounded border p-2"
+              className="mt-1 w-full rounded border dark:bg-gray-800 dark:border-gray-700 p-2"
               placeholder="(optionnel)"
             />
           </div>
